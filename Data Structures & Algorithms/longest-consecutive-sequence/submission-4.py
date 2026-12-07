@@ -1,0 +1,18 @@
+class Solution:
+    def longestConsecutive(self, nums: List[int]) -> int:
+        n = len(nums)
+        hs = {}
+        for i, num in enumerate(nums):
+            hs[num] = i
+        
+        count = maxCount = 1
+        for num in nums:
+            if num - 1 not in hs:
+                k = num
+                while k + 1 in hs:
+                    count += 1
+                    k += 1
+                    if count > maxCount:
+                        maxCount = count
+        
+        return maxCount
